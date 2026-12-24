@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Local logs (keep folder via .gitkeep)
+logs/*.log
+logs/*.txt
+
+# Temp downloaded PDFs
+tmp_pdfs/
+*.pdf
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+
