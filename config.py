@@ -20,9 +20,9 @@ LOGS_DIR.mkdir(parents=True, exist_ok=True)
 # ---------------------------------------------------------------------------
 # HTTP / Scraping settings
 # ---------------------------------------------------------------------------
-REQUEST_TIMEOUT = 25  # seconds
-MAX_RETRIES = 3
-RETRY_BACKOFF_SECONDS = 2.5
+REQUEST_TIMEOUT = 12  # seconds
+MAX_RETRIES = 2
+RETRY_BACKOFF_SECONDS = 2
 POLITE_DELAY_SECONDS = 1.5  # Delay between requests to avoid overloading gov sites
 MAX_PDF_BYTES = 12 * 1024 * 1024  # 12 MB safety cap for PDF downloads
 MAX_ITEMS_PER_SOURCE = 25  # Inspect the newest N entries per official listing page
