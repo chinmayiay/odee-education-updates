@@ -39,7 +39,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
+      - name: Set writable Python tool cache
+        run: |
+          mkdir -p "$HOME/actions-runner/_work/_tool"
+          echo "RUNNER_TOOL_CACHE=$HOME/actions-runner/_work/_tool" >> "$GITHUB_ENV"
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
