@@ -1,18 +1,19 @@
 {
   "meta": {
     "schema_version": 1,
-    "last_run_ist": "2026-12-24 10:12:57 IST",
-    "total_runs": 1,
+    "last_run_ist": "2026-12-25 13:30:54 IST",
+    "total_runs": 2,
     "last_run_summary": {
-      "mode": "seed",
+      "mode": "normal",
       "sites_ok": 12,
       "sites_total": 12,
       "sites_failed": [],
-      "new_found": 91,
-      "duplicates_ignored": 0,
+      "new_found": 0,
+      "duplicates_ignored": 91,
       "non_student_filtered": 56,
       "telegram_sent": 0,
-      "email_status": "skipped (seed mode)"
+      "telegram_failed": 0,
+      "email_status": "skipped"
     }
   },
   "notifications": {
