@@ -27,7 +27,14 @@ on:
         options:
           - 'false'
           - 'true'
-
+      telegram_test:
+        description: 'Send a Telegram test message and exit'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 permissions:
   contents: write
 
@@ -62,6 +69,10 @@ jobs:
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
         run: |
+          if [ "${{ github.event.inputs.telegram_test }}" = "true" ]; then
+            python main.py --test-telegram
+            exit 0
+          fi
           ARGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="--dry-run"
@@ -80,7 +91,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit updated database (prevents duplicate alerts)
-        if: github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.dry_run != 'true' && github.event.inputs.telegram_test != 'true'
         run: |
           git config user.name "odee-bot"
           git config user.email "odee-bot@users.noreply.github.com"
